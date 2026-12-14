@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f2eb" />
+    <title>Tạo thiệp tốt nghiệp · Trang quản trị</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Momo+Signature&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <a class="brand" href="index.html" aria-label="Trang tạo thiệp">
+          <span class="brand-mark">✦</span>
+          <span>
+            <small>THIỆP TỐT NGHIỆP</small>
+            <strong>Graduation Studio</strong>
+          </span>
+        </a>
+        <a class="sample-link" href="invite.html" target="_blank" rel="noreferrer">Xem thiệp mẫu ↗</a>
+      </header>
+
+      <main class="admin-main">
+        <section class="page-intro">
+          <span class="eyebrow">Trang quản trị</span>
+          <h1>Tạo thiệp mời tốt nghiệp</h1>
+          <p>Điền thông tin, xem trước thiệp và tạo một đường link riêng cho từng khách mời.</p>
+        </section>
+
+        <div class="admin-layout">
+          <section class="form-panel" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Thông tin thiệp</span>
+                <h2 id="form-title">Nội dung lời mời</h2>
+              </div>
+              <span class="step-badge">01</span>
+            </div>
+
+            <form id="creator-form">
+              <div class="field-section">
+                <h3>Người nhận</h3>
+                <div class="field-grid">
+                  <label class="field field--full">
+                    Tên khách mời
+                    <input name="guestName" type="text" placeholder="Ví dụ: Nguyễn Văn A" required />
+                    <span class="field-hint">Tên này sẽ xuất hiện trong lời mời riêng.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-section">
+                <h3>Thông tin lễ tốt nghiệp</h3>
+                <div class="field-grid">
+                  <label class="field">
+                    Tên người tốt nghiệp
+                    <input name="graduateName" type="text" value="Lê Thị Phương Hảo" required />
+                  </label>
+                  <label class="field">
+                    Danh xưng
+                    <input name="honorific" type="text" value="Tân cử nhân" />
+                  </label>
+                  <label class="field">
+                    Ngày tổ chức
+                    <input name="eventDate" type="date" value="2026-12-27" required />
+                  </label>
+                  <label class="field">
+                    Giờ bắt đầu
+                    <input name="eventTime" type="time" required />
+                  </label>
+                  <label class="field">
+                    Giờ kết thúc
+                    <input name="eventEndTime" type="time" required />
+                    <span class="field-hint">Khung giờ này sẽ hiện trên thiệp của khách mời.</span>
+                  </label>
+                  <label class="field field--full">
+                    Địa điểm
+                    <input name="venue" type="text" value="TRƯỜNG ĐH GTVT HCM" required />
+                  </label>
+                  <label class="field field--full">
+                    Địa chỉ
+                    <input name="address" type="text" value="Số 2, đường Võ Oanh, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh" required />
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-section">
+                <h3>Lời nhắn & liên hệ</h3>
+                <div class="field-grid">
+                  <label class="field field--full">
+                    Lời nhắn
+                    <textarea name="message" rows="3">Sự hiện diện của bạn là niềm vinh hạnh của chúng tôi!</textarea>
+                  </label>
+                  <label class="field">
+                    Số điện thoại chính
+                    <input name="primaryPhone" type="tel" value="0974530283" />
+                  </label>
+                  <label class="field">
+                    Số người nhà
+                    <input name="familyPhone" type="tel" value="0373941281" />
+                  </label>
+                  <label class="field field--full">
+                    Nhạc nền <span class="optional">(tuỳ chọn)</span>
+                    <input name="music" type="file" accept="audio/mpeg,audio/ogg,audio/mp4,audio/wav" />
+                    <span class="field-hint">MP3, M4A, OGG hoặc WAV · tối đa 5 MB. Nhạc sẽ phát khi khách bấm mở thiệp.</span>
+                  </label>
+                </div>
+              </div>
+
+              <button class="create-button" type="submit">Tạo link thiệp cho khách mời <span>↗</span></button>
+            </form>
+
+            <div class="result-panel" id="result-panel" hidden>
+              <div class="result-icon">✓</div>
+              <div>
+                <strong>Đã tạo link thiệp riêng</strong>
+                <p id="result-copy">Gửi đường link này cho khách mời:</p>
+                <div class="link-row">
+                  <a id="result-link" href="#" target="_blank" rel="noreferrer"></a>
+                  <button id="copy-link" type="button">Sao chép</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-heading">
+              <div>
+                <span class="eyebrow">Xem trước trực tiếp</span>
+                <h2 id="preview-title">Thiệp của bạn</h2>
+              </div>
+              <span class="preview-status" id="backend-status"><i></i> <span id="backend-status-text">Chưa cấu hình Sheets</span></span>
+            </div>
+
+            <div class="live-preview">
+              <iframe id="preview-frame" title="Xem trước thiệp mời đang chỉnh sửa" loading="eager"></iframe>
+              <div class="preview-footer">
+                <span>Cuộn trong khung để xem toàn bộ thiệp.</span>
+                <a id="preview-full-link" href="invite.html?preview=1" target="_blank" rel="noreferrer">Mở toàn màn hình ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="admin-footer">Graduation Studio · 2026</footer>
+    </div>
+    <script src="app-config.js"></script>
+    <script src="invite-data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

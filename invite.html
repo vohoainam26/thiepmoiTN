@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3ed" />
+    <meta
+      name="description"
+      content="Thiệp mời lễ tốt nghiệp của Lê Thị Phương Hảo"
+    />
+    <title>Happy Graduation · Lê Thị Phương Hảo</title>
+    <script>if (new URLSearchParams(location.search).get("preview") === "1") document.documentElement.classList.add("preview-mode");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Momo+Signature&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="opening.css" />
+    <link rel="stylesheet" href="sections.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="letter-opening" id="opening-cover" aria-label="Mở thiệp mời">
+        <div class="letter-opening-decor" aria-hidden="true">
+          <span><svg viewBox="0 0 32 32"><path d="M16 8C12 5 8 5 4 6v19c5-1 9 0 12 3 3-3 7-4 12-3V6c-4-1-8-1-12 2Zm0 0v20"/></svg></span>
+          <span><svg viewBox="0 0 32 32"><path d="m3 12 13-6 13 6-13 6-13-6Zm5 3v7c5 4 11 4 16 0v-7M29 12v10"/></svg></span>
+          <span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="2.5"/><path d="M16 13c-3-5-3-8 0-9 3 1 3 4 0 9Zm3 2c3-5 6-6 8-4 0 3-3 5-8 4Zm-1 4c5 1 7 4 6 7-3 1-5-1-6-7Zm-5-1c-1 5-4 7-7 6-1-3 1-5 7-6Zm0-4c-5-1-7-4-6-7 3-1 5 1 6 7Z"/></svg></span>
+          <span><svg viewBox="0 0 32 32"><path d="M16 8C12 5 8 5 4 6v19c5-1 9 0 12 3 3-3 7-4 12-3V6c-4-1-8-1-12 2Zm0 0v20"/></svg></span>
+          <span><svg viewBox="0 0 32 32"><path d="m3 12 13-6 13 6-13 6-13-6Zm5 3v7c5 4 11 4 16 0v-7M29 12v10"/></svg></span>
+          <span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="2.5"/><path d="M16 13c-3-5-3-8 0-9 3 1 3 4 0 9Zm3 2c3-5 6-6 8-4 0 3-3 5-8 4Zm-1 4c5 1 7 4 6 7-3 1-5-1-6-7Zm-5-1c-1 5-4 7-7 6-1-3 1-5 7-6Zm0-4c-5-1-7-4-6-7 3-1 5 1 6 7Z"/></svg></span>
+        </div>
+        <div class="letter-opening-scene">
+          <div class="letter-opening-shadow"></div>
+          <div class="letter-opening-back"></div>
+          <div class="letter-opening-card">
+            <div class="letter-opening-card-inner">
+              <span class="letter-opening-watermark" id="cover-watermark" aria-hidden="true">L</span>
+              <span class="letter-opening-badge">LỄ TỐT NGHIỆP</span>
+              <strong id="cover-graduate">Lê Thị Phương Hảo</strong>
+              <span class="letter-opening-rule" aria-hidden="true">◇</span>
+              <small>THÂN MỜI <span id="cover-guest">KHÁCH QUÝ</span> ĐẾN CHUNG VUI</small>
+            </div>
+          </div>
+          <div class="letter-opening-front" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 50 40 100 0" /></svg>
+          </div>
+          <div class="letter-opening-flap" aria-hidden="true">
+            <div class="letter-opening-flap-face"><span>LỜI MỜI</span></div>
+            <div class="letter-opening-flap-back"></div>
+          </div>
+          <div class="letter-opening-seal" id="cover-initial" aria-hidden="true">L</div>
+          <div class="letter-opening-prompt">
+            <button class="letter-opening-button" id="open-invitation" type="button">MỞ THIỆP MỜI <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="festia-announcement">
+        <span class="festia-announcement-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0c6-4 8 4 14 0v9c-6 4-8-4-14 0"/></svg></span>
+        <span>Thiệp của bạn đã sẵn sàng. Nhớ lưu lại trước ngày diễn ra nhé.</span>
+        <a href="#details">Xem chi tiết →</a>
+        <button type="button" aria-label="Đóng thông báo">×</button>
+      </div>
+      <div class="festia-music" aria-label="Nhạc nền" hidden>
+        <button id="music-toggle" type="button" aria-label="Phát nhạc"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg></button>
+        <span><strong id="music-title">Nhạc nền</strong><small id="music-status">SẴN SÀNG PHÁT</small></span>
+        <button id="music-mute" type="button" aria-label="Tắt tiếng"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg></button>
+      </div>
+
+      <main>
+        <section class="festia-hero" aria-labelledby="invitation-title">
+          <div class="festia-decor festia-decor--left" aria-hidden="true">♧<br />⌁<br />⌂<br />✿</div>
+          <div class="festia-decor festia-decor--right" aria-hidden="true">⌂<br />✿<br />♧<br />⌂</div>
+          <div class="festia-stage">
+            <div class="festia-hero-grid">
+              <div class="festia-identity">
+                <div class="festia-book" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 12c-4-4-9-5-16-4v24c7-1 12 0 16 4m0-24c4-4 9-5 16-4v24c-7-1-12 0-16 4m0-24v24"/></svg></div>
+                <span class="festia-pill">TRÂN TRỌNG KÍNH MỜI</span>
+                <div class="festia-event-title">
+                  <span>Lễ tốt nghiệp</span>
+                  <em id="invitation-title">Lê Thị Phương Hảo</em>
+                </div>
+                <figure class="festia-campus-art">
+                  <div class="festia-campus-visual">
+                    <img src="assets/gtvt-campus-3d-v2.png" alt="Mô hình 3D mặt tiền Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh, tên trường màu đỏ trên dải mặt tiền" width="1536" height="1024" fetchpriority="high" />
+                  </div>
+                  <figcaption>ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH</figcaption>
+                </figure>
+                <div class="festia-identity-rule"><span>✦</span></div>
+                <p class="festia-identity-caption">Một cột mốc đáng nhớ sẽ trọn vẹn hơn khi có bạn cùng sẻ chia.</p>
+              </div>
+
+              <div class="festia-details-column">
+                <p class="festia-welcome">Thân mời bạn đến chung vui</p>
+                <h1 id="invite-guest" class="festia-guest">Khách quý</h1>
+
+                <div class="festia-meta">
+                  <span class="festia-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h3m-3 3h3"/></svg></span>
+                  <div>
+                    <strong id="hero-date">27 tháng 12, 2026</strong>
+                    <span id="hero-time" hidden></span>
+                    <span id="hero-weekday" class="festia-sr-only">Chủ nhật</span>
+                    <button class="festia-calendar" type="button"><svg viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg><span>Thêm vào lịch</span><svg class="festia-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="festia-meta">
+                  <span class="festia-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                  <div>
+                    <strong id="hero-venue">TRƯỜNG ĐH GTVT HCM</strong>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Giao%20th%C3%B4ng%20v%E1%BA%ADn%20t%E1%BA%A3i%20TP.HCM"
+                      target="_blank"
+                      rel="noreferrer"
+                    ><span id="hero-address">Số 2, đường Võ Oanh, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh</span></a>
+                    <a class="festia-map" href="#" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span>Xem bản đồ</span></a>
+                  </div>
+                </div>
+
+                <div class="festia-meta festia-contact-meta">
+                  <span class="festia-meta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4c-2 0-3 2-2 4l2 4-2 2c-2 2 0 5 3 4l3-1 3 1c3 1 5-2 3-4l-2-2 2-4c1-2 0-4-2-4-2 0-3 2-4 3-1-1-2-3-4-3Z"/><path d="M12 10v10"/></svg></span>
+                  <div>
+                    <span>Liên hệ</span>
+                    <a id="hero-primary-phone" href="tel:0974530283">0974530283</a>
+                    <a id="hero-family-phone" class="festia-sr-only" href="tel:0373941281">0373941281</a>
+                  </div>
+                </div>
+
+                <div class="festia-countdown-wrap">
+                  <p>Đếm ngược ngày trọng đại</p>
+                  <div class="festia-countdown-days"><strong id="days">00</strong><span>NGÀY</span></div>
+                  <div class="festia-countdown-units">
+                    <div><strong id="hours">00</strong><span>GIỜ</span></div>
+                    <div><strong id="minutes">00</strong><span>PHÚT</span></div>
+                    <div><strong id="seconds">00</strong><span>GIÂY</span></div>
+                  </div>
+                </div>
+                <p id="hero-message" class="festia-sr-only">Sự hiện diện của bạn là niềm vinh hạnh của chúng tôi!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="details section" id="details" aria-labelledby="details-title">
+          <div class="story-card reveal-on-scroll">
+            <span class="section-kicker">Story</span>
+            <h2 id="details-title">Hành trình<br />trưởng thành</h2>
+            <p class="story-intro">3 năm đại học từ 2023 đến 2026 là một hành trình rực rỡ với những đêm thức trắng ôn thi và cả những nụ cười rạng rỡ bên bạn bè. Đây là cột mốc đánh dấu sự trưởng thành của mình.</p>
+            <div class="story-timeline">
+              <article><span>1</span><strong>2023</strong><b>Bắt đầu</b><p>Ngày đầu bước chân vào cổng trường đại học.</p></article>
+              <article><span>2</span><strong>2025</strong><b>Thử thách</b><p>Những kỳ thực tập và đồ án đầy gian nan.</p></article>
+              <article><span>3</span><strong>2026</strong><b>Về đích</b><p>Ngày tốt nghiệp, mình mong được chia sẻ niềm vui này cùng bạn.</p></article>
+            </div>
+            <blockquote>Hành trình vạn dặm bắt đầu từ một bước chân.<cite>— LÃO TỬ</cite></blockquote>
+          </div>
+        </section>
+
+        <div class="response-layout">
+        <section class="rsvp section" id="rsvp" aria-labelledby="rsvp-title">
+          <div class="rsvp-card reveal-on-scroll">
+            <div class="rsvp-copy">
+              <span class="section-kicker">Phản hồi RSVP</span>
+              <h2 id="rsvp-title">Bạn sẽ đến chung vui cùng mình chứ?</h2>
+            </div>
+
+            <form id="rsvp-form" class="rsvp-form">
+              <label>
+                Tên của bạn
+                <input name="name" type="text" placeholder="Nhập tên của bạn" required />
+              </label>
+              <fieldset class="attendance-field">
+                <legend>Bạn có thể dành thời gian tham dự không?</legend>
+                <div class="attendance-options">
+                  <label><input name="attendance" type="radio" value="yes" checked /> <span>✓</span> Mình sẽ tham gia</label>
+                  <label><input name="attendance" type="radio" value="no" /> <span>×</span> Rất tiếc, mình vắng mặt</label>
+                </div>
+              </fieldset>
+              <fieldset class="emoji-field">
+                <legend>Cảm xúc của bạn</legend>
+                <div class="emoji-options">
+                  <button type="button" data-emoji="✨" aria-pressed="false">✨</button><button type="button" data-emoji="🎉" aria-pressed="false">🎉</button><button type="button" data-emoji="❤️" aria-pressed="false">❤️</button><button type="button" data-emoji="🎂" aria-pressed="false">🎂</button><button type="button" data-emoji="🎓" aria-pressed="false">🎓</button><button type="button" data-emoji="🥂" aria-pressed="false">🥂</button><button type="button" data-emoji="🎊" aria-pressed="false">🎊</button><button type="button" data-emoji="🌟" aria-pressed="false">🌟</button><button type="button" data-emoji="🎈" aria-pressed="false">🎈</button><button type="button" data-emoji="🙌" aria-pressed="false">🙌</button>
+                </div>
+                <input name="emoji" type="hidden" value="" />
+              </fieldset>
+              <div class="avatar-field">
+                <label class="avatar-toggle"><input id="avatar-toggle" name="avatarEnabled" type="checkbox" checked /><span></span> <b>Đã bật avatar</b></label>
+                <input name="avatar" type="hidden" value="Lorelei" />
+                <div class="avatar-preview"><img id="avatar-preview-image" alt="Ảnh đại diện đang chọn" /><div><strong>ẢNH ĐẠI DIỆN</strong><small>Chọn kiểu đại diện</small></div></div>
+                <div class="avatar-options">
+                  <button type="button" class="is-selected" data-avatar="Lorelei" aria-pressed="true"><img alt="" /><span>Lorelei</span></button><button type="button" data-avatar="Notionists" aria-pressed="false"><img alt="" /><span>Notionists</span></button><button type="button" data-avatar="Open Peeps" aria-pressed="false"><img alt="" /><span>Open Peeps</span></button><button type="button" data-avatar="Pixel Art" aria-pressed="false"><img alt="" /><span>Pixel Art</span></button><button type="button" data-avatar="Initial Face" aria-pressed="false"><img alt="" /><span>Initial Face</span></button><button type="button" data-avatar="Thumbs" aria-pressed="false"><img alt="" /><span>Thumbs</span></button>
+                </div>
+              </div>
+              <label>
+                Lời nhắn gửi
+                <textarea name="message" rows="4" placeholder="Gửi gắm những lời chúc tốt đẹp nhất tại đây..."></textarea>
+              </label>
+              <button class="primary-button" type="submit">Gửi xác nhận & lời chúc <span>♥</span></button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </form>
+          </div>
+        </section>
+
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span class="footer-star">✦</span>
+        <h2>Cảm ơn bạn!</h2>
+        <p>Sự có mặt của bạn sẽ làm ngày tốt nghiệp này trọn vẹn hơn rất nhiều.</p>
+        <small>HAPPY GRADUATION · 2026</small>
+      </footer>
+    </div>
+
+    <script src="app-config.js"></script>
+    <script src="invite-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+.env
+.env.*
+.vercel/
+node_modules/
+*.log
+ANTIGRAVITY_APPS_SCRIPT_PLAN.md
