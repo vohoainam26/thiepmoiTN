@@ -365,6 +365,13 @@ if (previewMode) {
 
 const form = document.querySelector("#rsvp-form");
 const status = document.querySelector("#form-status");
+const thanksPanel = document.querySelector("#rsvp-thanks");
+document.querySelector("#rsvp-send-again")?.addEventListener("click", () => {
+  thanksPanel.hidden = true;
+  form.hidden = false;
+  status.textContent = "";
+  form.querySelector('[name="message"]')?.focus();
+});
 if (form) {
   const guestField = form.querySelector("[name=name]");
   if (guestField && invite.guestName !== defaults.guestName) {
@@ -407,15 +414,29 @@ if (form) {
         synced = true;
       }
 
-      const savedResponses = JSON.parse(localStorage.getItem("graduation-rsvp") || "[]");
-      const localResponses = Array.isArray(savedResponses) ? savedResponses : (savedResponses ? [savedResponses] : []);
-      localResponses.push({ ...payload, savedAt: new Date().toISOString(), synced });
-      localStorage.setItem("graduation-rsvp", JSON.stringify(localResponses));
-      status.textContent = synced
-        ? "Đã xác nhận và lưu lời chúc. Cảm ơn bạn nhiều ♥"
-        : "Đã lưu trên thiết bị này. Hãy cấu hình Google Sheets để đồng bộ online ♥";
+      try {
+        const savedResponses = JSON.parse(localStorage.getItem("graduation-rsvp") || "[]");
+        const localResponses = Array.isArray(savedResponses) ? savedResponses : (savedResponses ? [savedResponses] : []);
+        localResponses.push({ ...payload, savedAt: new Date().toISOString(), synced });
+        localStorage.setItem("graduation-rsvp", JSON.stringify(localResponses));
+      } catch (storageError) {
+        console.warn("Không thể lưu bản sao phản hồi trên thiết bị này.", storageError);
+      }
+      if (synced) {
+        document.querySelector("#rsvp-thanks-title").textContent = `Cảm ơn ${data.name.trim()}!`;
+        document.querySelector("#rsvp-thanks-message").textContent = data.attendance === "yes"
+          ? "Mình đã nhận được xác nhận và lời chúc của bạn. Hẹn gặp bạn trong ngày tốt nghiệp nhé!"
+          : "Mình đã nhận được phản hồi và lời chúc của bạn. Cảm ơn bạn đã dành thời gian cho mình!";
+        form.hidden = true;
+        thanksPanel.hidden = false;
+        thanksPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        thanksPanel.focus({ preventScroll: true });
+      } else {
+        status.textContent = "Đã lưu trên thiết bị này. Hãy cấu hình Google Sheets để đồng bộ online ♥";
+      }
     } catch (error) {
       status.textContent = `Chưa gửi được phản hồi: ${error.message}`;
+      status.scrollIntoView({ behavior: "smooth", block: "center" });
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
