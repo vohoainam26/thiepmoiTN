@@ -458,6 +458,20 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; }
 .festia-customize svg { width: .9rem; height: .9rem; }
 .festia-music svg { width: .85rem; height: .85rem; }
 .festia-contact-meta > div > a:not(.festia-sr-only) { font-family: "Work Sans", sans-serif; }
+.festia-parking-meta { margin-top: 1.55rem; }
+.festia-parking-meta .festia-parking-label { color: #8b8178; font-size: .8rem; }
+.festia-parking-address { max-width: 24rem; margin: .15rem 0 0; color: #8b8178; font-size: .85rem; line-height: 1.5; }
+.festia-parking-link { margin-top: .5rem; }
+.festia-parking-link span { color: inherit !important; font-size: inherit !important; }
+.festia-contact-meta > div { min-width: 0; }
+.festia-contact-list { display: grid; gap: 0; width: min(100%, 25rem); margin-top: .5rem; padding: .3rem .85rem; border: 1px solid rgba(111, 143, 123, .12); border-radius: 1rem; background: rgba(255, 255, 255, .65); }
+.festia-contact-person { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-width: 0; padding: .7rem .15rem; }
+.festia-contact-person + .festia-contact-person { border-top: 1px solid rgba(77, 74, 68, .1); }
+.festia-contact-person > span { color: #786f67 !important; font-size: .8rem !important; font-weight: 600; line-height: 1.4; }
+.festia-contact-person small { font-size: .7rem; font-weight: 400; }
+.festia-contact-person > a { color: #3c3936; font: 700 .89rem/1.35 "Work Sans", sans-serif; white-space: nowrap; }
+.festia-contact-person > a:hover { color: #6f907c; text-decoration: underline; }
+.festia-contact-person > a:focus-visible, .festia-parking-link:focus-visible { outline: 3px solid #6f907c; outline-offset: 3px; }
 @media (max-width: 760px) {
   .festia-envelope { height: min(34rem, 74vh); }
   .festia-envelope-paper span { font-size: .7rem; }

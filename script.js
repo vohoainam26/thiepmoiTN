@@ -124,10 +124,10 @@ function renderInvite(data) {
   setText("#card-weekday", dayName);
   setText("#card-venue", invite.venue);
   setText("#card-address", invite.address.split(",")[0]);
-  setLink("#hero-primary-phone", `tel:${invite.primaryPhone}`, `◉  ${invite.primaryPhone}`);
+  setLink("#hero-primary-phone", `tel:${invite.primaryPhone}`, invite.primaryPhone);
   setLink("#hero-family-phone", `tel:${invite.familyPhone}`, invite.familyPhone);
   setLink("#card-primary-phone", `tel:${invite.primaryPhone}`, invite.primaryPhone);
-  setLink("#card-family-phone", `tel:${invite.familyPhone}`, `${invite.familyPhone} · Anh Hồng`);
+  setLink("#card-family-phone", `tel:${invite.familyPhone}`, `${invite.familyPhone} · Anh Hoàng`);
   const mapLink = document.querySelector(".festia-map, .clean-detail--place a, .hero-detail--place a");
   if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${invite.venue}, ${invite.address}`)}`;
 }
