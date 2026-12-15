@@ -3,6 +3,7 @@
     "guestName", "graduateName", "honorific", "eventDate", "eventTime",
     "eventEndTime", "venue", "address", "message", "primaryPhone", "familyPhone",
     "musicFileId", "musicTitle", "musicUrl",
+    ...window.InviteFonts.fields,
   ];
 
   function date(value) {
@@ -35,6 +36,12 @@
     value.eventDate = date(value.eventDate) || date(defaults.eventDate);
     value.eventTime = time(value.eventTime);
     value.eventEndTime = time(value.eventEndTime);
+    ["titleFont", "graduateFont", "guestFont"].forEach((field) => {
+      if (value[field] && !window.InviteFonts.has(value[field])) value[field] = defaults[field] || "";
+    });
+    window.InviteFonts.fields.filter((field) => field.endsWith("Uppercase") || field.endsWith("Bold")).forEach((field) => {
+      if (value[field] !== undefined) value[field] = value[field] === "true" ? "true" : "false";
+    });
     if (value.eventTime && value.eventEndTime && value.eventEndTime <= value.eventTime) {
       value.eventEndTime = "";
     }

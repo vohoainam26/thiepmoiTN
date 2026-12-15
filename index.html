@@ -87,6 +87,44 @@
                 </div>
               </div>
 
+              <div class="field-section typography-section">
+                <h3>Kiểu chữ trên thiệp</h3>
+                <p class="typography-intro">Chọn riêng cho tiêu đề, tên người tốt nghiệp và tên khách mời. Bản xem trước sẽ đổi ngay khi bạn chọn.</p>
+
+                <div class="type-control" data-type-control="title">
+                  <label class="field">Dòng “Lễ tốt nghiệp”
+                    <select name="titleFont" data-font-select data-default-font="Bricolage Grotesque"></select>
+                  </label>
+                  <div class="type-options">
+                    <label><input name="titleUppercase" type="checkbox" /> IN HOA</label>
+                    <label><input name="titleBold" type="checkbox" checked /> In đậm</label>
+                  </div>
+                  <div class="type-sample" data-font-sample="title">Lễ tốt nghiệp</div>
+                </div>
+
+                <div class="type-control" data-type-control="graduate">
+                  <label class="field">Tên người tốt nghiệp
+                    <select name="graduateFont" data-font-select data-default-font="Bricolage Grotesque"></select>
+                  </label>
+                  <div class="type-options">
+                    <label><input name="graduateUppercase" type="checkbox" /> IN HOA</label>
+                    <label><input name="graduateBold" type="checkbox" /> In đậm</label>
+                  </div>
+                  <div class="type-sample" data-font-sample="graduate">Lê Thị Phương Hảo</div>
+                </div>
+
+                <div class="type-control" data-type-control="guest">
+                  <label class="field">Tên khách mời
+                    <select name="guestFont" data-font-select data-default-font="Momo Signature"></select>
+                  </label>
+                  <div class="type-options">
+                    <label><input name="guestUppercase" type="checkbox" /> IN HOA</label>
+                    <label><input name="guestBold" type="checkbox" /> In đậm</label>
+                  </div>
+                  <div class="type-sample" data-font-sample="guest">Nguyễn Văn A</div>
+                </div>
+              </div>
+
               <div class="field-section">
                 <h3>Lời nhắn & liên hệ</h3>
                 <div class="field-grid">
@@ -149,6 +187,7 @@
       <footer class="admin-footer">Graduation Studio · 2026</footer>
     </div>
     <script src="app-config.js"></script>
+    <script src="invite-fonts.js"></script>
     <script src="invite-data.js"></script>
     <script src="admin.js"></script>
   </body>

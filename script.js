@@ -11,6 +11,15 @@ const defaults = {
   message: "Sự hiện diện của bạn là niềm vinh hạnh của chúng tôi!",
   primaryPhone: "0974530283",
   familyPhone: "0373941281",
+  titleFont: "Bricolage Grotesque",
+  titleUppercase: "false",
+  titleBold: "true",
+  graduateFont: "Bricolage Grotesque",
+  graduateUppercase: "false",
+  graduateBold: "false",
+  guestFont: "Momo Signature",
+  guestUppercase: "false",
+  guestBold: "false",
 };
 
 const apiUrl = String(window.APP_CONFIG?.apiUrl || "").trim().replace(/\/$/, "");
@@ -28,13 +37,16 @@ async function loadInvite() {
   const localInvite = inviteId ? invites[inviteId] || {} : {};
   const linkedInvite = window.InviteData.decode(query.get("card"));
   const fallbackInvite = window.InviteData.normalize({ ...localInvite, ...linkedInvite }, defaults);
+  const linkedTypography = Object.fromEntries(window.InviteFonts.fields
+    .filter((field) => linkedInvite?.[field] !== undefined)
+    .map((field) => [field, linkedInvite[field]]));
 
   if (apiUrl && inviteId) {
     try {
       const response = await fetch(`${apiUrl}?action=getInvite&id=${encodeURIComponent(inviteId)}`);
       const result = await response.json();
       if (result.ok && result.data) {
-        const remoteInvite = window.InviteData.normalize(result.data, defaults);
+        const remoteInvite = window.InviteData.normalize({ ...result.data, ...linkedTypography }, defaults);
         invites[inviteId] = remoteInvite;
         try { localStorage.setItem("graduation-invites", JSON.stringify(invites)); } catch (_error) { /* URL còn chứa dữ liệu dự phòng. */ }
         return remoteInvite;
@@ -93,6 +105,9 @@ function renderInvite(data) {
   setText("#invitation-title", invite.graduateName);
   document.querySelector("#invitation-title")?.classList.toggle("is-long", (invite.graduateName || "").length > 12);
   setText("#invite-guest", invite.guestName || "Khách quý");
+  window.InviteFonts.apply(document.querySelector(".festia-event-title > span"), invite.titleFont, invite.titleUppercase, invite.titleBold, 400, "Bricolage Grotesque");
+  window.InviteFonts.apply(document.querySelector("#invitation-title"), invite.graduateFont, invite.graduateUppercase, invite.graduateBold, 500, "Bricolage Grotesque");
+  window.InviteFonts.apply(document.querySelector("#invite-guest"), invite.guestFont, invite.guestUppercase, invite.guestBold, 400, "Momo Signature");
   setText("#hero-weekday", dayName.toUpperCase());
   setText("#hero-date", longDate);
   const heroTime = document.querySelector("#hero-time");

@@ -11,9 +11,40 @@ const previewFullLink = document.querySelector("#preview-full-link");
 const musicInput = form.elements.music;
 let previewMusicUrl = "";
 
+document.querySelectorAll("[data-font-select]").forEach((select) => {
+  const groups = new Map();
+  window.InviteFonts.families.forEach((font) => {
+    if (!groups.has(font.group)) {
+      const group = document.createElement("optgroup");
+      group.label = font.group;
+      groups.set(font.group, group);
+      select.append(group);
+    }
+    const option = document.createElement("option");
+    option.value = font.name;
+    option.textContent = font.name;
+    groups.get(font.group).append(option);
+  });
+  select.value = select.dataset.defaultFont;
+});
+
 function getFormData() {
   const data = Object.fromEntries([...new FormData(form).entries()].filter(([key]) => key !== "music"));
+  ["title", "graduate", "guest"].forEach((part) => {
+    ["Uppercase", "Bold"].forEach((style) => {
+      data[`${part}${style}`] = String(form.elements[`${part}${style}`].checked);
+    });
+  });
   return window.InviteData.normalize(data);
+}
+
+function updateFontSamples(data) {
+  const texts = { title: "Lễ tốt nghiệp", graduate: data.graduateName || "Lê Thị Phương Hảo", guest: data.guestName || "Nguyễn Văn A" };
+  ["title", "graduate", "guest"].forEach((part) => {
+    const sample = document.querySelector(`[data-font-sample="${part}"]`);
+    sample.textContent = texts[part];
+    window.InviteFonts.apply(sample, data[`${part}Font`], data[`${part}Uppercase`], data[`${part}Bold`], part === "graduate" ? 500 : 400);
+  });
 }
 
 function getPreviewData() {
@@ -48,6 +79,7 @@ function validateMusicFile(file) {
 
 function updatePreview() {
   const data = getFormData();
+  updateFontSamples(data);
   const url = new URL("invite.html", window.location.href);
   url.searchParams.set("preview", "1");
   url.searchParams.set("card", window.InviteData.encode(data));
@@ -76,6 +108,7 @@ form.addEventListener("input", (event) => {
   }
   updatePreview();
 });
+form.addEventListener("change", updatePreview);
 updatePreview();
 
 form.addEventListener("submit", async (event) => {
